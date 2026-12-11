@@ -1,154 +1,43 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TON Wallet — Demo</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><title>TON Wallet — Demo</title>
 <style>
-:root{--bg:#0b1018;--panel:#111a26;--panel2:#162231;--line:#243244;--text:#f1f5f9;--muted:#8d9bad;--blue:#2b8cff;--green:#43d3a1;--red:#ff7272}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
-button,input{font:inherit}
-button{cursor:pointer}
-.shell{max-width:430px;min-height:100vh;margin:0 auto;padding:18px 17px 30px;background:linear-gradient(180deg,#0c121c 0%,#0a1018 100%)}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px;letter-spacing:.1px}
-.logo{width:33px;height:33px;border-radius:11px;background:#1687f8;display:grid;place-items:center;color:white;font-weight:800;font-size:18px;box-shadow:0 4px 16px #1687f82b}
-.top-actions{display:flex;gap:8px}
-.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#c8d4e2;font-size:16px}
-.demo{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #66522b;background:#241f16;border-radius:10px;color:#e8c77d;font-size:11px;letter-spacing:.35px;font-weight:700;margin-bottom:16px}
-.demo-dot{width:6px;height:6px;border-radius:50%;background:#e8b84e;flex:none}
-.wallet-line{display:flex;align-items:center;justify-content:space-between;margin:5px 0 8px}
-.wallet-name{font-size:13px;color:#aab7c8}
-.wallet-name strong{color:#edf3fa;font-weight:600}
-.address{color:var(--muted);font-size:11px;margin-top:5px}
-.copy{border:0;background:transparent;color:#a7b7ca;padding:4px 0 4px 8px}
-.balance-card{padding:19px 18px 17px;background:linear-gradient(145deg,#172536,#111b28 72%);border:1px solid #243549;border-radius:18px;margin-top:13px}
-.label{color:#9eafc2;font-size:12px}
-.total{font-size:34px;letter-spacing:-1.2px;font-weight:650;margin:8px 0 4px}
-.total small{font-size:17px;letter-spacing:0;color:#b6c4d4;font-weight:500}
-.change{font-size:12px;color:var(--green)}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 23px}
-.action{display:flex;flex-direction:column;align-items:center;gap:8px;color:#cbd6e2;font-size:11px}
-.action-icon{width:48px;height:48px;border-radius:16px;background:#17283a;border:1px solid #24394e;display:grid;place-items:center;color:#69b5ff;font-size:20px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 1px 12px}
-h2{font-size:16px;margin:0;font-weight:650}
-.small-btn{border:0;background:transparent;color:#69b5ff;font-size:12px;padding:5px 0}
-.asset-list{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.asset{display:flex;align-items:center;padding:13px 13px;gap:11px;border-bottom:1px solid #202d3d}
-.asset:last-child{border-bottom:0}
-.coin{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
-.ton{background:#153e65;color:#70bcff}.usdt{background:#123f37;color:#59d7ad}.btc{background:#4a301c;color:#f7b76c}
-.asset-main{min-width:0;flex:1}
-.asset-name{font-weight:600;font-size:13px}
-.asset-sub{color:var(--muted);font-size:11px;margin-top:4px}
-.asset-right{text-align:right}
-.amount{font-weight:600;font-size:13px}
-.value{color:var(--muted);font-size:11px;margin-top:4px}
-.panel{margin-top:20px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.panel h2{margin-bottom:13px}
-.field{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
-input{width:100%;padding:10px 11px;background:#0c141f;color:var(--text);border:1px solid #2b3b4f;border-radius:10px;outline:none}
-input:focus{border-color:#398ee9}
-.primary{width:100%;border:0;border-radius:10px;background:var(--blue);color:white;font-weight:650;padding:11px;margin-top:2px}
-.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
-.activity{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #202d3d}
-.activity:last-child{border-bottom:0}
-.activity-mark{width:31px;height:31px;border-radius:11px;background:#1b2b3b;display:grid;place-items:center;color:#93bde8}
-.activity-info{flex:1}.activity-title{font-size:12px;font-weight:600}.activity-time{font-size:10px;color:var(--muted);margin-top:4px}
-.activity-amount{font-size:12px;font-weight:600;text-align:right}
-.bottom{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:#718399;font-size:11px}
-.bottom span:first-child{color:#6eb5ff}
-@media(max-width:360px){.shell{padding:14px 12px}.total{font-size:30px}.actions{gap:4px}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#101114;--panel:#191a1f;--panel2:#202127;--muted:#858894;--text:#f6f7fb;--blue:#2788f5;--line:#2b2c33;--green:#42c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;color:inherit;border:0;cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh;display:grid;grid-template-columns:235px 1fr}.side{border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:750;padding:0 10px}.logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#36a5ff,#0873e8);display:grid;place-items:center;font-size:20px;font-weight:900}.nav{display:grid;gap:6px}.nav button{background:transparent;text-align:left;padding:13px 14px;border-radius:13px;color:#a8abb5;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#24262d;color:#fff}.nav .ico{width:20px;text-align:center;font-size:18px}.network{margin-top:auto;background:#1c1e24;border:1px solid var(--line);padding:14px;border-radius:14px;color:#b9bbc4;font-size:12px}.network b{display:block;color:white;margin-bottom:5px}.main{padding:26px 34px 42px;max-width:850px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.profile{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#29384b;display:grid;place-items:center}.demo{font-size:10px;letter-spacing:.1em;color:#ffca73;background:#382d1c;border:1px solid #6c512b;padding:5px 8px;border-radius:7px;margin-left:8px}.balance{background:radial-gradient(ellipse at 85% 0%,#1d4e83 0,transparent 45%),linear-gradient(135deg,#1d2735,#17191f 70%);border:1px solid #2d3d50;border-radius:24px;padding:27px 28px;margin-bottom:18px;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff0b;border-radius:50%;right:-75px;top:-100px;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04}.balance-label{color:#b4c3d6;font-size:13px}.amount{font-size:42px;font-weight:750;letter-spacing:-1.7px;margin:9px 0 5px}.change{font-size:13px;color:#9daaba}.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.action{background:#2788f5;padding:11px 20px;border-radius:12px;font-weight:650;min-width:105px}.action.secondary{background:#ffffff13;border:1px solid #ffffff14}.action:disabled{opacity:.45;cursor:not-allowed}.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 2px 12px}.section-head h2{font-size:17px;margin:0}.small{color:var(--muted);font-size:12px}.asset-list,.activity{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.asset{display:flex;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line);gap:13px}.asset:last-child{border:0}.coin{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:#1b8cdb}.coin.usdt{background:#26a17b}.coin.btc{background:#f7931a}.coin.ton{background:#168bd2}.asset-info{flex:1}.asset-info b{display:block;font-size:14px}.asset-info span{font-size:12px;color:var(--muted)}.asset-value{text-align:right}.asset-value b{display:block;font-size:14px}.asset-value span{font-size:12px;color:var(--muted)}.right{display:flex;align-items:center;gap:8px}.edit{background:#2a2c34;color:#b9bdc8;padding:7px 10px;border-radius:9px;font-size:11px}.activity-row{display:flex;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0}.activity-icon{width:36px;height:36px;background:#242b36;border-radius:12px;display:grid;place-items:center}.activity-info{flex:1}.activity-info b{font-size:13px;display:block}.activity-info span{font-size:11px;color:var(--muted)}.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}.view{display:none}.view.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h2{margin:0 0 8px}.muted{color:var(--muted)}.nft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.nft{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:18px;text-align:center}.nft-art{height:100px;border-radius:12px;background:linear-gradient(135deg,#184f75,#392d6e);display:grid;place-items:center;font-size:35px;margin-bottom:12px}.nft b{font-size:13px}.modal-back{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.open{display:flex}.modal{width:min(420px,100%);background:#1b1d23;border:1px solid #343640;border-radius:20px;padding:22px;box-shadow:0 25px 90px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h3{margin:0;font-size:18px}.close{background:#2b2d35;border-radius:9px;padding:7px 10px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#aeb2bd}.field input,.field select{background:#111318;color:white;border:1px solid #393c46;border-radius:11px;padding:13px;font:inherit;width:100%;outline:none}.field input:focus{border-color:var(--blue)}.save{width:100%;background:var(--blue);padding:13px;border-radius:12px;font-weight:700;margin-top:10px}.hint{font-size:11px;color:#a1a5b0;line-height:1.5;margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#282b32;padding:12px 18px;border-radius:12px;display:none;z-index:10;font-size:13px}.mobile-nav{display:none}
+@media(max-width:720px){.app{display:block}.side{display:none}.main{padding:18px 15px 90px}.top{margin-bottom:20px}.amount{font-size:36px}.balance{padding:22px}.actions{display:grid;grid-template-columns:repeat(2,1fr)}.action{min-width:0}.edit{display:none}.nft-grid{grid-template-columns:repeat(2,1fr)}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#17191f;border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:4}.mobile-nav button{background:none;color:#9296a2;font-size:10px;display:grid;gap:4px;justify-items:center}.mobile-nav button.active{color:#55a5ff}.mobile-nav span{font-size:19px}.demo{font-size:9px}.section-head{margin-top:23px}}
+</style></head>
 <body>
-<div class="shell">
-  <header class="top">
-    <div class="brand"><div class="logo">◈</div><span>TON Wallet</span></div>
-    <div class="top-actions"><button class="iconbtn" aria-label="Уведомления">♧</button><button class="iconbtn" aria-label="Настройки" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">⚙</button></div>
-  </header>
-
-  <div class="demo"><span class="demo-dot"></span> DEMO MODE · НЕ ПОДКЛЮЧЁН К БЛОКЧЕЙНУ</div>
-
-  <div class="wallet-line">
-    <div><div class="wallet-name">Кошелёк <strong>· Основной</strong></div><div class="address">UQDemo8k...4xQ2 <button class="copy" onclick="copyAddress()">⧉</button></div></div>
-    <button class="iconbtn" aria-label="Сменить кошелёк">⌄</button>
-  </div>
-
-  <section class="balance-card">
-    <div class="label">Общий баланс · DEMO</div>
-    <div class="total" id="total">$1,248.60</div>
-    <div class="change">↗ +$24.18 <span style="color:#8294a8">за 24 часа · пример</span></div>
-  </section>
-
-  <div class="actions">
-    <div class="action"><button class="action-icon" onclick="toast('В демо-режиме отправка отключена')">↑</button><span>Отправить</span></div>
-    <div class="action"><button class="action-icon" onclick="toast('В демо-режиме получение отключено')">↓</button><span>Получить</span></div>
-    <div class="action"><button class="action-icon" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">⇄</button><span>Обменять</span></div>
-    <div class="action"><button class="action-icon" onclick="toast('Здесь отображаются только тестовые данные')">▦</button><span>История</span></div>
-  </div>
-
-  <div class="section-head"><h2>Активы</h2><button class="small-btn" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Изменить демо-данные</button></div>
-  <div class="asset-list">
-    <div class="asset">
-      <div class="coin ton">◆</div><div class="asset-main"><div class="asset-name">Toncoin</div><div class="asset-sub">TON</div></div>
-      <div class="asset-right"><div class="amount" id="ton-amount">12.50 TON</div><div class="value" id="ton-value">$87.50</div></div>
-    </div>
-    <div class="asset">
-      <div class="coin usdt">₮</div><div class="asset-main"><div class="asset-name">Tether USD</div><div class="asset-sub">USDT</div></div>
-      <div class="asset-right"><div class="amount" id="usdt-amount">1,100.00 USDT</div><div class="value" id="usdt-value">$1,100.00</div></div>
-    </div>
-    <div class="asset">
-      <div class="coin btc">₿</div><div class="asset-main"><div class="asset-name">Bitcoin</div><div class="asset-sub">BTC</div></div>
-      <div class="asset-right"><div class="amount" id="btc-amount">0.001 BTC</div><div class="value" id="btc-value">$61.10</div></div>
-    </div>
-  </div>
-
-  <section class="panel">
-    <div class="section-head"><h2>Последние операции</h2><span class="label">Пример</span></div>
-    <div class="activity"><div class="activity-mark">↓</div><div class="activity-info"><div class="activity-title">Получение TON</div><div class="activity-time">Сегодня, 10:42 · DEMO</div></div><div class="activity-amount" style="color:var(--green)">+2.50 TON</div></div>
-    <div class="activity"><div class="activity-mark">⇄</div><div class="activity-info"><div class="activity-title">Обмен USDT</div><div class="activity-time">Вчера, 18:16 · DEMO</div></div><div class="activity-amount">−25.00 USDT</div></div>
-    <div class="activity"><div class="activity-mark">↑</div><div class="activity-info"><div class="activity-title">Отправка TON</div><div class="activity-time">28 окт., 14:03 · DEMO</div></div><div class="activity-amount">−1.20 TON</div></div>
-  </section>
-
-  <section class="panel" id="editor">
-    <h2>Настроить демо-баланс</h2>
-    <div class="field">
-      <div><label for="ton">TON</label><input id="ton" type="number" min="0" step="0.01" value="12.5"></div>
-      <div><label for="usdt">USDT</label><input id="usdt" type="number" min="0" step="0.01" value="1100"></div>
-    </div>
-    <div class="field">
-      <div><label for="btc">BTC</label><input id="btc" type="number" min="0" step="0.000001" value="0.001"></div>
-      <div><label for="tonprice">Цена TON ($)</label><input id="tonprice" type="number" min="0" step="0.01" value="7"></div>
-    </div>
-    <button class="primary" onclick="updateBalances()">Сохранить демо-баланс</button>
-    <p class="note">Изменения сохраняются только в этом браузере. Это демонстрационный макет: баланс не настоящий, транзакции не выполняются, блокчейн не подключён.</p>
-  </section>
-  <nav class="bottom"><span>Кошелёк</span><span>История</span><span>Браузер</span><span>Настройки</span></nav>
+<div class="app">
+<aside class="side"><div class="brand"><div class="logo">◆</div>TON Wallet <span class="demo">DEMO</span></div><nav class="nav"><button class="active" data-view="wallet"><span class="ico">◈</span>Кошелёк</button><button data-view="nfts"><span class="ico">▧</span>NFT</button><button data-view="activity"><span class="ico">↕</span>История</button><button data-view="settings"><span class="ico">⚙</span>Настройки</button></nav><div class="network"><b>● TON test interface</b>Демонстрационный режим<br>Данные хранятся только в этом браузере.</div></aside>
+<main class="main">
+<div class="top"><div><div class="eyebrow">Мой кошелёк <span class="demo">DEMO</span></div></div><div class="profile"><div class="avatar">👤</div><div><b style="font-size:13px">Мой аккаунт</b><div class="small">Локальный профиль</div></div></div></div>
+<section class="view active" id="wallet">
+<div class="balance"><div class="balance-label">Общий баланс</div><div class="amount" id="total">$1,284.50</div><div class="change">Демонстрационный баланс · USD</div><div class="actions"><button class="action" onclick="showToast('В демо переводы отключены')">↗ Отправить</button><button class="action secondary" onclick="showToast('В демо получение отключено')">↓ Получить</button><button class="action secondary" onclick="showToast('Обмен доступен только в реальном кошельке')">⇄ Обмен</button></div></div>
+<div class="section-head"><h2>Мои активы</h2><span class="small">Изменить тестовые суммы</span></div>
+<div class="asset-list" id="assets">
+<div class="asset" data-coin="TON"><div class="coin ton">◆</div><div class="asset-info"><b>Toncoin</b><span>TON · Сеть TON</span></div><div class="asset-value"><b id="vTON">245.00 TON</b><span id="uTON">$1,102.50</span></div><button class="edit" onclick="editAsset('TON')">Изменить</button></div>
+<div class="asset" data-coin="USDT"><div class="coin usdt">₮</div><div class="asset-info"><b>Tether</b><span>USDT · Jetton</span></div><div class="asset-value"><b id="vUSDT">150.00 USDT</b><span id="uUSDT">$150.00</span></div><button class="edit" onclick="editAsset('USDT')">Изменить</button></div>
+<div class="asset" data-coin="BTC"><div class="coin btc">₿</div><div class="asset-info"><b>Bitcoin</b><span>BTC · Внешний актив</span></div><div class="asset-value"><b id="vBTC">0.0005 BTC</b><span id="uBTC">$32.00</span></div><button class="edit" onclick="editAsset('BTC')">Изменить</button></div>
 </div>
-<div id="toast" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#243449;border:1px solid #3b5068;color:#f1f5f9;padding:10px 14px;border-radius:12px;font-size:12px;display:none;max-width:90%;text-align:center"></div>
+<div class="section-head"><h2>Последние операции</h2><button class="edit" onclick="navigate('activity')">Все операции</button></div><div class="activity" id="recent"><div class="empty">Операций пока нет</div></div>
+</section>
+<section class="view" id="nfts"><div class="section-head"><h2>Коллекционные предметы</h2><span class="small">NFT · DEMO</span></div><div class="panel"><div class="nft-grid"><div class="nft"><div class="nft-art">💎</div><b>TON Crystal</b><div class="small">Демо-предмет</div></div><div class="nft"><div class="nft-art">🌌</div><b>Space #001</b><div class="small">Демо-предмет</div></div><div class="nft"><div class="nft-art">⚡</div><b>Energy</b><div class="small">Демо-предмет</div></div></div></div></section>
+<section class="view" id="activity"><div class="section-head"><h2>История операций</h2><span class="small">Локально</span></div><div class="activity" id="allActivity"><div class="empty">Нет демонстрационных операций</div></div></section>
+<section class="view" id="settings"><div class="section-head"><h2>Настройки</h2></div><div class="panel"><h2>Демонстрационный кошелёк</h2><p class="muted">Эта страница имитирует интерфейс криптокошелька. Она не подключается к блокчейну и не управляет реальными активами.</p><div class="field"><label>Валюта отображения</label><select id="currency" onchange="render()"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="RUB">RUB (₽)</option></select></div><button class="action secondary" onclick="resetDemo()">Сбросить демо-данные</button></div></section>
+</main></div>
+<nav class="mobile-nav"><button class="active" data-view="wallet"><span>◈</span>Кошелёк</button><button data-view="nfts"><span>▧</span>NFT</button><button data-view="activity"><span>↕</span>История</button><button data-view="settings"><span>⚙</span>Настройки</button></nav>
+<div class="modal-back" id="modal"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Изменить баланс</h3><button class="close" onclick="closeModal()">✕</button></div><div class="field"><label>Количество</label><input id="amountInput" type="number" min="0" step="any" placeholder="0.00"></div><div class="hint">Изменение применяется только к тестовым данным на этом устройстве. Реальные средства не затрагиваются.</div><button class="save" onclick="saveAsset()">Сохранить</button></div></div><div class="toast" id="toast"></div>
 <script>
-const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-function updateBalances(){
- const ton=Math.max(0,Number(document.getElementById('ton').value)||0);
- const usdt=Math.max(0,Number(document.getElementById('usdt').value)||0);
- const btc=Math.max(0,Number(document.getElementById('btc').value)||0);
- const price=Math.max(0,Number(document.getElementById('tonprice').value)||0);
- const tonValue=ton*price, btcValue=btc*61100, total=tonValue+usdt+btcValue;
- document.getElementById('ton-amount').textContent=fmt(ton,2)+' TON';
- document.getElementById('ton-value').textContent='$'+fmt(tonValue);
- document.getElementById('usdt-amount').textContent=fmt(usdt,2)+' USDT';
- document.getElementById('usdt-value').textContent='$'+fmt(usdt);
- document.getElementById('btc-amount').textContent=fmt(btc,6)+' BTC';
- document.getElementById('btc-value').textContent='$'+fmt(btcValue);
- document.getElementById('total').textContent='$'+fmt(total);
- localStorage.setItem('ton-wallet-demo',JSON.stringify({ton,usdt,btc,price}));
-}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2300)}
-function copyAddress(){navigator.clipboard?.writeText('UQDemo8kExample4xQ2').then(()=>toast('Демо-адрес скопирован')).catch(()=>toast('Демо-адрес: UQDemo8k...4xQ2'))}
-try{const s=JSON.parse(localStorage.getItem('ton-wallet-demo'));if(s){ton.value=s.ton;usdt.value=s.usdt;btc.value=s.btc;tonprice.value=s.price;updateBalances()}}catch(e){}
-</script>
-</body>
-</html>
+const defaults={TON:245,USDT:150,BTC:.0005};let balances=JSON.parse(localStorage.getItem('ton-demo-balances')||'null')||{...defaults};let editing='TON';const prices={TON:4.5,USDT:1,BTC:64000};const precision={TON:2,USDT:2,BTC:6};
+function fmt(n){let c=document.getElementById('currency')?.value||'USD';let rate={USD:1,EUR:.92,RUB:91}[c];let symbol={USD:'$',EUR:'€',RUB:'₽'}[c];return symbol+Number(n*rate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(){let total=Object.keys(balances).reduce((s,k)=>s+balances[k]*prices[k],0);document.getElementById('total').textContent=fmt(total);for(let k of Object.keys(balances)){document.getElementById('v'+k).textContent=balances[k].toFixed(precision[k])+' '+k;document.getElementById('u'+k).textContent=fmt(balances[k]*prices[k])}localStorage.setItem('ton-demo-balances',JSON.stringify(balances))}
+function editAsset(k){editing=k;document.getElementById('modalTitle').textContent='Изменить '+k;document.getElementById('amountInput').value=balances[k];document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function saveAsset(){let v=Number(document.getElementById('amountInput').value);if(!Number.isFinite(v)||v<0){showToast('Введите корректное число');return}balances[editing]=v;render();closeModal();showToast('Тестовый баланс обновлён')}
+function resetDemo(){balances={...defaults};render();showToast('Демо-данные сброшены')}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2300)}
+function navigate(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v))}
+document.querySelectorAll('[data-view]').forEach(x=>x.addEventListener('click',()=>navigate(x.dataset.view)));render();
+</script></body></html>
