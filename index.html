@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TON Wallet — Demo</title>
+<style>
+:root{--bg:#0b1018;--panel:#111a26;--panel2:#162231;--line:#243244;--text:#f1f5f9;--muted:#8d9bad;--blue:#2b8cff;--green:#43d3a1;--red:#ff7272}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{max-width:430px;min-height:100vh;margin:0 auto;padding:18px 17px 30px;background:linear-gradient(180deg,#0c121c 0%,#0a1018 100%)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px;letter-spacing:.1px}
+.logo{width:33px;height:33px;border-radius:11px;background:#1687f8;display:grid;place-items:center;color:white;font-weight:800;font-size:18px;box-shadow:0 4px 16px #1687f82b}
+.top-actions{display:flex;gap:8px}
+.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#c8d4e2;font-size:16px}
+.demo{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #66522b;background:#241f16;border-radius:10px;color:#e8c77d;font-size:11px;letter-spacing:.35px;font-weight:700;margin-bottom:16px}
+.demo-dot{width:6px;height:6px;border-radius:50%;background:#e8b84e;flex:none}
+.wallet-line{display:flex;align-items:center;justify-content:space-between;margin:5px 0 8px}
+.wallet-name{font-size:13px;color:#aab7c8}
+.wallet-name strong{color:#edf3fa;font-weight:600}
+.address{color:var(--muted);font-size:11px;margin-top:5px}
+.copy{border:0;background:transparent;color:#a7b7ca;padding:4px 0 4px 8px}
+.balance-card{padding:19px 18px 17px;background:linear-gradient(145deg,#172536,#111b28 72%);border:1px solid #243549;border-radius:18px;margin-top:13px}
+.label{color:#9eafc2;font-size:12px}
+.total{font-size:34px;letter-spacing:-1.2px;font-weight:650;margin:8px 0 4px}
+.total small{font-size:17px;letter-spacing:0;color:#b6c4d4;font-weight:500}
+.change{font-size:12px;color:var(--green)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 23px}
+.action{display:flex;flex-direction:column;align-items:center;gap:8px;color:#cbd6e2;font-size:11px}
+.action-icon{width:48px;height:48px;border-radius:16px;background:#17283a;border:1px solid #24394e;display:grid;place-items:center;color:#69b5ff;font-size:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 1px 12px}
+h2{font-size:16px;margin:0;font-weight:650}
+.small-btn{border:0;background:transparent;color:#69b5ff;font-size:12px;padding:5px 0}
+.asset-list{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.asset{display:flex;align-items:center;padding:13px 13px;gap:11px;border-bottom:1px solid #202d3d}
+.asset:last-child{border-bottom:0}
+.coin{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.ton{background:#153e65;color:#70bcff}.usdt{background:#123f37;color:#59d7ad}.btc{background:#4a301c;color:#f7b76c}
+.asset-main{min-width:0;flex:1}
+.asset-name{font-weight:600;font-size:13px}
+.asset-sub{color:var(--muted);font-size:11px;margin-top:4px}
+.asset-right{text-align:right}
+.amount{font-weight:600;font-size:13px}
+.value{color:var(--muted);font-size:11px;margin-top:4px}
+.panel{margin-top:20px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.panel h2{margin-bottom:13px}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+input{width:100%;padding:10px 11px;background:#0c141f;color:var(--text);border:1px solid #2b3b4f;border-radius:10px;outline:none}
+input:focus{border-color:#398ee9}
+.primary{width:100%;border:0;border-radius:10px;background:var(--blue);color:white;font-weight:650;padding:11px;margin-top:2px}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.activity{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #202d3d}
+.activity:last-child{border-bottom:0}
+.activity-mark{width:31px;height:31px;border-radius:11px;background:#1b2b3b;display:grid;place-items:center;color:#93bde8}
+.activity-info{flex:1}.activity-title{font-size:12px;font-weight:600}.activity-time{font-size:10px;color:var(--muted);margin-top:4px}
+.activity-amount{font-size:12px;font-weight:600;text-align:right}
+.bottom{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:#718399;font-size:11px}
+.bottom span:first-child{color:#6eb5ff}
+@media(max-width:360px){.shell{padding:14px 12px}.total{font-size:30px}.actions{gap:4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">◈</div><span>TON Wallet</span></div>
+    <div class="top-actions"><button class="iconbtn" aria-label="Уведомления">♧</button><button class="iconbtn" aria-label="Настройки" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">⚙</button></div>
+  </header>
+
+  <div class="demo"><span class="demo-dot"></span> DEMO MODE · НЕ ПОДКЛЮЧЁН К БЛОКЧЕЙНУ</div>
+
+  <div class="wallet-line">
+    <div><div class="wallet-name">Кошелёк <strong>· Основной</strong></div><div class="address">UQDemo8k...4xQ2 <button class="copy" onclick="copyAddress()">⧉</button></div></div>
+    <button class="iconbtn" aria-label="Сменить кошелёк">⌄</button>
+  </div>
+
+  <section class="balance-card">
+    <div class="label">Общий баланс · DEMO</div>
+    <div class="total" id="total">$1,248.60</div>
+    <div class="change">↗ +$24.18 <span style="color:#8294a8">за 24 часа · пример</span></div>
+  </section>
+
+  <div class="actions">
+    <div class="action"><button class="action-icon" onclick="toast('В демо-режиме отправка отключена')">↑</button><span>Отправить</span></div>
+    <div class="action"><button class="action-icon" onclick="toast('В демо-режиме получение отключено')">↓</button><span>Получить</span></div>
+    <div class="action"><button class="action-icon" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">⇄</button><span>Обменять</span></div>
+    <div class="action"><button class="action-icon" onclick="toast('Здесь отображаются только тестовые данные')">▦</button><span>История</span></div>
+  </div>
+
+  <div class="section-head"><h2>Активы</h2><button class="small-btn" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Изменить демо-данные</button></div>
+  <div class="asset-list">
+    <div class="asset">
+      <div class="coin ton">◆</div><div class="asset-main"><div class="asset-name">Toncoin</div><div class="asset-sub">TON</div></div>
+      <div class="asset-right"><div class="amount" id="ton-amount">12.50 TON</div><div class="value" id="ton-value">$87.50</div></div>
+    </div>
+    <div class="asset">
+      <div class="coin usdt">₮</div><div class="asset-main"><div class="asset-name">Tether USD</div><div class="asset-sub">USDT</div></div>
+      <div class="asset-right"><div class="amount" id="usdt-amount">1,100.00 USDT</div><div class="value" id="usdt-value">$1,100.00</div></div>
+    </div>
+    <div class="asset">
+      <div class="coin btc">₿</div><div class="asset-main"><div class="asset-name">Bitcoin</div><div class="asset-sub">BTC</div></div>
+      <div class="asset-right"><div class="amount" id="btc-amount">0.001 BTC</div><div class="value" id="btc-value">$61.10</div></div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="section-head"><h2>Последние операции</h2><span class="label">Пример</span></div>
+    <div class="activity"><div class="activity-mark">↓</div><div class="activity-info"><div class="activity-title">Получение TON</div><div class="activity-time">Сегодня, 10:42 · DEMO</div></div><div class="activity-amount" style="color:var(--green)">+2.50 TON</div></div>
+    <div class="activity"><div class="activity-mark">⇄</div><div class="activity-info"><div class="activity-title">Обмен USDT</div><div class="activity-time">Вчера, 18:16 · DEMO</div></div><div class="activity-amount">−25.00 USDT</div></div>
+    <div class="activity"><div class="activity-mark">↑</div><div class="activity-info"><div class="activity-title">Отправка TON</div><div class="activity-time">28 окт., 14:03 · DEMO</div></div><div class="activity-amount">−1.20 TON</div></div>
+  </section>
+
+  <section class="panel" id="editor">
+    <h2>Настроить демо-баланс</h2>
+    <div class="field">
+      <div><label for="ton">TON</label><input id="ton" type="number" min="0" step="0.01" value="12.5"></div>
+      <div><label for="usdt">USDT</label><input id="usdt" type="number" min="0" step="0.01" value="1100"></div>
+    </div>
+    <div class="field">
+      <div><label for="btc">BTC</label><input id="btc" type="number" min="0" step="0.000001" value="0.001"></div>
+      <div><label for="tonprice">Цена TON ($)</label><input id="tonprice" type="number" min="0" step="0.01" value="7"></div>
+    </div>
+    <button class="primary" onclick="updateBalances()">Сохранить демо-баланс</button>
+    <p class="note">Изменения сохраняются только в этом браузере. Это демонстрационный макет: баланс не настоящий, транзакции не выполняются, блокчейн не подключён.</p>
+  </section>
+  <nav class="bottom"><span>Кошелёк</span><span>История</span><span>Браузер</span><span>Настройки</span></nav>
+</div>
+<div id="toast" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#243449;border:1px solid #3b5068;color:#f1f5f9;padding:10px 14px;border-radius:12px;font-size:12px;display:none;max-width:90%;text-align:center"></div>
+<script>
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function updateBalances(){
+ const ton=Math.max(0,Number(document.getElementById('ton').value)||0);
+ const usdt=Math.max(0,Number(document.getElementById('usdt').value)||0);
+ const btc=Math.max(0,Number(document.getElementById('btc').value)||0);
+ const price=Math.max(0,Number(document.getElementById('tonprice').value)||0);
+ const tonValue=ton*price, btcValue=btc*61100, total=tonValue+usdt+btcValue;
+ document.getElementById('ton-amount').textContent=fmt(ton,2)+' TON';
+ document.getElementById('ton-value').textContent='$'+fmt(tonValue);
+ document.getElementById('usdt-amount').textContent=fmt(usdt,2)+' USDT';
+ document.getElementById('usdt-value').textContent='$'+fmt(usdt);
+ document.getElementById('btc-amount').textContent=fmt(btc,6)+' BTC';
+ document.getElementById('btc-value').textContent='$'+fmt(btcValue);
+ document.getElementById('total').textContent='$'+fmt(total);
+ localStorage.setItem('ton-wallet-demo',JSON.stringify({ton,usdt,btc,price}));
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2300)}
+function copyAddress(){navigator.clipboard?.writeText('UQDemo8kExample4xQ2').then(()=>toast('Демо-адрес скопирован')).catch(()=>toast('Демо-адрес: UQDemo8k...4xQ2'))}
+try{const s=JSON.parse(localStorage.getItem('ton-wallet-demo'));if(s){ton.value=s.ton;usdt.value=s.usdt;btc.value=s.btc;tonprice.value=s.price;updateBalances()}}catch(e){}
+</script>
+</body>
+</html>
